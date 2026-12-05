@@ -271,6 +271,23 @@
 - 16 个 V1 调度任务均已完成。调度器的 PID/GPU 实时状态与锁文件按服务器单独生成，完成标记随 Git 迁移。
 - 迁移与复跑命令见 README，实验进度与证据边界见 `reports/v1_progress.md`。
 
+### 2026-12-05 — V1 独立复核
+
+- 在 `v1_diagnosis/audit/reproduce.py` 中加入 RoPE/KV 对照及 GRPO 贪心与随机配对复跑，保留原 Explorer 文件。
+- SFT 原地 mask 与保坐标裁剪均恢复 4/4，连续编号裁剪为 2/4。GRPO 原贪心标签复现 80/80，随机读出在 80 题上出现 8 个配对改善和 7 个配对退化。
+- RoPE 因果解释未通过，按用户指定的门槛停止 300+ 题扩展。详见 `VERIFICATION_REPORT.md`。
+
+### 2026-12-05 — 冻结队列扩展
+
+- 用户授权新一轮 300 题 Forced Exit 与 3A 坐标控制。先写入 `v1_diagnosis/verified/README.md` 和 `freeze.py`，冻结配额、题目级 seed、评分口径与比较组。
+- `census.py` 对需要区分 Type-2 的题逐整数步读取轨迹，使用 SDPA forward 中捕获的投影查询和 KV 重算第 3 步 attention 熵。原始 KV 的前缀视图作为只读输入使用。
+- `escape.py` 固定 3A 的 13 条来源、3 个配对 seed、干预位置和续推预算，独立设置物理缓存坐标与 RoPE。原始 Top-1 终止与降温促发的终止分别计数。
+- `launch.sh` 为两模型和 Escape 分配互斥分片，启动前留出 CUDA 余量，重跑跳过已完成题目，完整结束后自动汇总。
+- `summarize.py` 校验全部结果与冻结清单一致，并生成两类退化、全量/前瞻预警指标及题级配对 Escape 报告。原始 Probe 3 的混合 JSONL 仅选 3A 记录。
+- 两模型 smoke 的 latent Top-1 与原引擎逐步一致，零步/最终显式 token 与已审计读出一致。14 项测试通过。SFT 300 题和 3A 312 条已完成，阶段报告只展示已完成模块。GRPO 完成后自动覆盖为完整报告。
+- GRPO 可按未完成的冻结题号重新分片。重分片仅在 SFT 和 3A 完全结束时启用，保留原分片结果，通过独立输出与复算前已完成索引互斥。
+- 完整核验 600 条 census 和 312 条 3A 结果。SFT 的 Type-1/Type-2 为 14/8，GRPO 为 3/9。固定 RoPE 和投影条件下，添加 mask 将自然结束从 2/39 提高至 13/39。最终报告见 `v1_diagnosis/verified/RESULTS.md`。
+
 ## Runbook
 
 ### Environment

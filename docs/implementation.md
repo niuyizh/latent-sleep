@@ -126,3 +126,14 @@ reports/generated_summary.md  # 可重复生成的自动汇总
 - 将 `hidden_states[1:]` 视为 Transformer 层输出；中间层先通过 checkpoint 最终 RMSNorm，已经归一化的最终层直接接 LM head。
 - 每层记录 entropy、Top-1 概率/token、与最终层 Top-10 重合、对最终层分布的 JS，以及相邻推理步 hidden cosine。中间层高熵仅作为诊断信号。
 
+### V1 独立复核
+
+- 在原始 Probe 的同一前缀上独立控制 KV 可见性、物理 cache 长度和新 token 的 RoPE 坐标。用原地 mask、物理裁剪并保持坐标、物理裁剪并连续编号、mask dummy padding 复核同一样本。
+- GRPO 复跑固定的 80 道 path-0 census，比较分段与整段 prefill。prompt 只含题目与固定指令，greedy 与固定种子的配对随机解码均保存原始 token，再分别按仓库评分器和严格数值规则评分。
+- 保存证据到 `v1_diagnosis/audit/`。复核阶段每个进程 CUDA allocator 上限为 0.25，不读取留出题轨迹用于推理或选参。只有两项前置复核均通过才进入 300+ 题验证。
+
+### V1 冻结队列扩展
+
+- 用户现已独立授权严格 Forced Exit 摸底和 3A 的坐标控制。两项执行协议和结果写入 `v1_diagnosis/verified/`，详情见该目录 README。
+- 首先冻结 300 道新题和逐题 seed。两模型逐题记录相同 landmark，区分 Type-1 与 Type-2。3A 对照固定原 prefix 上的可见性、投影、cooling 和后续 RoPE。
+

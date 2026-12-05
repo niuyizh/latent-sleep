@@ -1,0 +1,910 @@
+{
+  "census": {
+    "sft": {
+      "n": 300,
+      "wrong": 188,
+      "type1": 14,
+      "type2": 8,
+      "t0_correct": 98,
+      "t_final_correct": 112,
+      "stall": 0,
+      "truncated": 2,
+      "forced_exit_calls": 3071,
+      "reached_landmark": 300,
+      "at_risk": 299,
+      "early_stall": 0,
+      "by_dataset": {
+        "gsm8k_aug": {
+          "n": 60,
+          "wrong": 34,
+          "type1": 2,
+          "type2": 6
+        },
+        "gsm8k_hard": {
+          "n": 120,
+          "wrong": 112,
+          "type1": 1,
+          "type2": 0
+        },
+        "multiarith": {
+          "n": 60,
+          "wrong": 9,
+          "type1": 5,
+          "type2": 2
+        },
+        "svamp": {
+          "n": 60,
+          "wrong": 33,
+          "type1": 6,
+          "type2": 0
+        }
+      },
+      "warning": {
+        "full_policy": {
+          "union": {
+            "n": 300,
+            "positive": 22,
+            "features": {
+              "cosine": {
+                "roc_auc": 0.39012426422498364,
+                "roc_ci": [
+                  0.29237242921075823,
+                  0.4920490456078111
+                ],
+                "pr_auc": 0.058724238508196504,
+                "pr_ci": [
+                  0.038489065139552914,
+                  0.08850772578951462
+                ],
+                "bootstrap_valid": 5000
+              },
+              "curvature": {
+                "roc_auc": 0.3850555918901242,
+                "roc_ci": [
+                  0.2939097155637208,
+                  0.4817585044315948
+                ],
+                "pr_auc": 0.057154711600161195,
+                "pr_ci": [
+                  0.037903177743345874,
+                  0.08788286669586497
+                ],
+                "bootstrap_valid": 5000
+              },
+              "token_entropy": {
+                "roc_auc": 0.6363636363636364,
+                "roc_ci": [
+                  0.5327619722403896,
+                  0.7359227738958518
+                ],
+                "pr_auc": 0.10364458828804544,
+                "pr_ci": [
+                  0.06409612672754468,
+                  0.1816126116601295
+                ],
+                "bootstrap_valid": 5000
+              },
+              "attention_entropy": {
+                "roc_auc": 0.29185742315238716,
+                "roc_ci": [
+                  0.20153314001819436,
+                  0.3862155307641881
+                ],
+                "pr_auc": 0.050189976559870494,
+                "pr_ci": [
+                  0.03321106130120986,
+                  0.07548805936688101
+                ],
+                "bootstrap_valid": 5000
+              }
+            }
+          },
+          "stall": {
+            "n": 300,
+            "positive": 0,
+            "features": {
+              "cosine": {
+                "roc_auc": null,
+                "roc_ci": null,
+                "pr_auc": null,
+                "pr_ci": null,
+                "bootstrap_valid": 0
+              },
+              "curvature": {
+                "roc_auc": null,
+                "roc_ci": null,
+                "pr_auc": null,
+                "pr_ci": null,
+                "bootstrap_valid": 0
+              },
+              "token_entropy": {
+                "roc_auc": null,
+                "roc_ci": null,
+                "pr_auc": null,
+                "pr_ci": null,
+                "bootstrap_valid": 0
+              },
+              "attention_entropy": {
+                "roc_auc": null,
+                "roc_ci": null,
+                "pr_auc": null,
+                "pr_ci": null,
+                "bootstrap_valid": 0
+              }
+            }
+          },
+          "degradation": {
+            "n": 300,
+            "positive": 22,
+            "features": {
+              "cosine": {
+                "roc_auc": 0.39012426422498364,
+                "roc_ci": [
+                  0.29237242921075823,
+                  0.4920490456078111
+                ],
+                "pr_auc": 0.058724238508196504,
+                "pr_ci": [
+                  0.038489065139552914,
+                  0.08850772578951462
+                ],
+                "bootstrap_valid": 5000
+              },
+              "curvature": {
+                "roc_auc": 0.3850555918901242,
+                "roc_ci": [
+                  0.2939097155637208,
+                  0.4817585044315948
+                ],
+                "pr_auc": 0.057154711600161195,
+                "pr_ci": [
+                  0.037903177743345874,
+                  0.08788286669586497
+                ],
+                "bootstrap_valid": 5000
+              },
+              "token_entropy": {
+                "roc_auc": 0.6363636363636364,
+                "roc_ci": [
+                  0.5327619722403896,
+                  0.7359227738958518
+                ],
+                "pr_auc": 0.10364458828804544,
+                "pr_ci": [
+                  0.06409612672754468,
+                  0.1816126116601295
+                ],
+                "bootstrap_valid": 5000
+              },
+              "attention_entropy": {
+                "roc_auc": 0.29185742315238716,
+                "roc_ci": [
+                  0.20153314001819436,
+                  0.3862155307641881
+                ],
+                "pr_auc": 0.050189976559870494,
+                "pr_ci": [
+                  0.03321106130120986,
+                  0.07548805936688101
+                ],
+                "bootstrap_valid": 5000
+              }
+            }
+          }
+        },
+        "at_risk": {
+          "union": {
+            "n": 299,
+            "positive": 22,
+            "features": {
+              "cosine": {
+                "roc_auc": 0.38792254676731214,
+                "roc_ci": [
+                  0.2874515994728366,
+                  0.48775071870853604
+                ],
+                "pr_auc": 0.058724238508196504,
+                "pr_ci": [
+                  0.03791904116371472,
+                  0.08758372995842488
+                ],
+                "bootstrap_valid": 5000
+              },
+              "curvature": {
+                "roc_auc": 0.3828355759763702,
+                "roc_ci": [
+                  0.29109223664617273,
+                  0.47842462805461744
+                ],
+                "pr_auc": 0.057154711600161195,
+                "pr_ci": [
+                  0.038048050686205086,
+                  0.0870834928301598
+                ],
+                "bootstrap_valid": 5000
+              },
+              "token_entropy": {
+                "roc_auc": 0.6350508697079095,
+                "roc_ci": [
+                  0.5326164874551972,
+                  0.733306134298914
+                ],
+                "pr_auc": 0.10364458828804544,
+                "pr_ci": [
+                  0.06233576051928794,
+                  0.18067257614375787
+                ],
+                "bootstrap_valid": 5000
+              },
+              "attention_entropy": {
+                "roc_auc": 0.28930095175582543,
+                "roc_ci": [
+                  0.19679775437113495,
+                  0.3858394880046045
+                ],
+                "pr_auc": 0.050189976559870494,
+                "pr_ci": [
+                  0.03326980274431781,
+                  0.07522602112127193
+                ],
+                "bootstrap_valid": 5000
+              }
+            }
+          },
+          "stall": {
+            "n": 299,
+            "positive": 0,
+            "features": {
+              "cosine": {
+                "roc_auc": null,
+                "roc_ci": null,
+                "pr_auc": null,
+                "pr_ci": null,
+                "bootstrap_valid": 0
+              },
+              "curvature": {
+                "roc_auc": null,
+                "roc_ci": null,
+                "pr_auc": null,
+                "pr_ci": null,
+                "bootstrap_valid": 0
+              },
+              "token_entropy": {
+                "roc_auc": null,
+                "roc_ci": null,
+                "pr_auc": null,
+                "pr_ci": null,
+                "bootstrap_valid": 0
+              },
+              "attention_entropy": {
+                "roc_auc": null,
+                "roc_ci": null,
+                "pr_auc": null,
+                "pr_ci": null,
+                "bootstrap_valid": 0
+              }
+            }
+          },
+          "degradation": {
+            "n": 299,
+            "positive": 22,
+            "features": {
+              "cosine": {
+                "roc_auc": 0.38792254676731214,
+                "roc_ci": [
+                  0.2874515994728366,
+                  0.48775071870853604
+                ],
+                "pr_auc": 0.058724238508196504,
+                "pr_ci": [
+                  0.03791904116371472,
+                  0.08758372995842488
+                ],
+                "bootstrap_valid": 5000
+              },
+              "curvature": {
+                "roc_auc": 0.3828355759763702,
+                "roc_ci": [
+                  0.29109223664617273,
+                  0.47842462805461744
+                ],
+                "pr_auc": 0.057154711600161195,
+                "pr_ci": [
+                  0.038048050686205086,
+                  0.0870834928301598
+                ],
+                "bootstrap_valid": 5000
+              },
+              "token_entropy": {
+                "roc_auc": 0.6350508697079095,
+                "roc_ci": [
+                  0.5326164874551972,
+                  0.733306134298914
+                ],
+                "pr_auc": 0.10364458828804544,
+                "pr_ci": [
+                  0.06233576051928794,
+                  0.18067257614375787
+                ],
+                "bootstrap_valid": 5000
+              },
+              "attention_entropy": {
+                "roc_auc": 0.28930095175582543,
+                "roc_ci": [
+                  0.19679775437113495,
+                  0.3858394880046045
+                ],
+                "pr_auc": 0.050189976559870494,
+                "pr_ci": [
+                  0.03326980274431781,
+                  0.07522602112127193
+                ],
+                "bootstrap_valid": 5000
+              }
+            }
+          }
+        }
+      }
+    },
+    "grpo": {
+      "n": 300,
+      "wrong": 173,
+      "type1": 3,
+      "type2": 9,
+      "t0_correct": 124,
+      "t_final_correct": 127,
+      "stall": 19,
+      "truncated": 19,
+      "forced_exit_calls": 3835,
+      "reached_landmark": 283,
+      "at_risk": 277,
+      "early_stall": 0,
+      "by_dataset": {
+        "gsm8k_aug": {
+          "n": 60,
+          "wrong": 29,
+          "type1": 0,
+          "type2": 5
+        },
+        "gsm8k_hard": {
+          "n": 120,
+          "wrong": 112,
+          "type1": 0,
+          "type2": 2
+        },
+        "multiarith": {
+          "n": 60,
+          "wrong": 5,
+          "type1": 2,
+          "type2": 2
+        },
+        "svamp": {
+          "n": 60,
+          "wrong": 27,
+          "type1": 1,
+          "type2": 0
+        }
+      },
+      "warning": {
+        "full_policy": {
+          "union": {
+            "n": 300,
+            "positive": 31,
+            "features": {
+              "cosine": {
+                "roc_auc": 0.6813766638685694,
+                "roc_ci": [
+                  0.5727291058937559,
+                  0.7787516691577885
+                ],
+                "pr_auc": 0.20870382471013232,
+                "pr_ci": [
+                  0.12318211816133881,
+                  0.3556074622607289
+                ],
+                "bootstrap_valid": 5000
+              },
+              "curvature": {
+                "roc_auc": 0.659191749610265,
+                "roc_ci": [
+                  0.54371994823839,
+                  0.7624738906175678
+                ],
+                "pr_auc": 0.18733680543350456,
+                "pr_ci": [
+                  0.11519044441388251,
+                  0.3176351625619626
+                ],
+                "bootstrap_valid": 5000
+              },
+              "token_entropy": {
+                "roc_auc": 0.5082144141983451,
+                "roc_ci": [
+                  0.4003014304649969,
+                  0.6179248673153472
+                ],
+                "pr_auc": 0.10991057118748379,
+                "pr_ci": [
+                  0.07145335779289137,
+                  0.17679734586795615
+                ],
+                "bootstrap_valid": 5000
+              },
+              "attention_entropy": {
+                "roc_auc": 0.6757404964624055,
+                "roc_ci": [
+                  0.5688235755768325,
+                  0.771142463235294
+                ],
+                "pr_auc": 0.19026785506289656,
+                "pr_ci": [
+                  0.11636296468235109,
+                  0.3124340316494783
+                ],
+                "bootstrap_valid": 5000
+              }
+            }
+          },
+          "stall": {
+            "n": 300,
+            "positive": 19,
+            "features": {
+              "cosine": {
+                "roc_auc": 0.7806705375538491,
+                "roc_ci": [
+                  0.6685785854656671,
+                  0.877613761107358
+                ],
+                "pr_auc": 0.2098537542060974,
+                "pr_ci": [
+                  0.10651403524906,
+                  0.4061565802655322
+                ],
+                "bootstrap_valid": 5000
+              },
+              "curvature": {
+                "roc_auc": 0.8055815695823187,
+                "roc_ci": [
+                  0.709488957942693,
+                  0.8860714285714285
+                ],
+                "pr_auc": 0.19065908546280108,
+                "pr_ci": [
+                  0.10669851445737398,
+                  0.3571837084241412
+                ],
+                "bootstrap_valid": 5000
+              },
+              "token_entropy": {
+                "roc_auc": 0.42760816632328147,
+                "roc_ci": [
+                  0.29354494704966116,
+                  0.5717270535251329
+                ],
+                "pr_auc": 0.05844549607319604,
+                "pr_ci": [
+                  0.03508619647306433,
+                  0.1065624348047101
+                ],
+                "bootstrap_valid": 5000
+              },
+              "attention_entropy": {
+                "roc_auc": 0.7975276268964226,
+                "roc_ci": [
+                  0.6963572388632873,
+                  0.884078028262315
+                ],
+                "pr_auc": 0.19662121513492806,
+                "pr_ci": [
+                  0.10763381071279657,
+                  0.3587458992119207
+                ],
+                "bootstrap_valid": 5000
+              }
+            }
+          },
+          "degradation": {
+            "n": 300,
+            "positive": 12,
+            "features": {
+              "cosine": {
+                "roc_auc": 0.5040509259259259,
+                "roc_ci": [
+                  0.35242759286201114,
+                  0.6577562143738613
+                ],
+                "pr_auc": 0.04331237950291982,
+                "pr_ci": [
+                  0.023021336538595037,
+                  0.09457709598065919
+                ],
+                "bootstrap_valid": 5000
+              },
+              "curvature": {
+                "roc_auc": 0.412037037037037,
+                "roc_ci": [
+                  0.2598377672704554,
+                  0.5777759990779219
+                ],
+                "pr_auc": 0.03673690717315179,
+                "pr_ci": [
+                  0.01965392582012426,
+                  0.08480849708657494
+                ],
+                "bootstrap_valid": 5000
+              },
+              "token_entropy": {
+                "roc_auc": 0.6316550925925926,
+                "roc_ci": [
+                  0.4697519126439569,
+                  0.7778325253663835
+                ],
+                "pr_auc": 0.06447833807269043,
+                "pr_ci": [
+                  0.031844700175093235,
+                  0.14589084307301323
+                ],
+                "bootstrap_valid": 5000
+              },
+              "attention_entropy": {
+                "roc_auc": 0.4644097222222222,
+                "roc_ci": [
+                  0.31068534482758625,
+                  0.6145110405323653
+                ],
+                "pr_auc": 0.038228478228651774,
+                "pr_ci": [
+                  0.020539707281295633,
+                  0.07050706799684468
+                ],
+                "bootstrap_valid": 5000
+              }
+            }
+          }
+        },
+        "at_risk": {
+          "union": {
+            "n": 277,
+            "positive": 30,
+            "features": {
+              "cosine": {
+                "roc_auc": 0.6762483130904183,
+                "roc_ci": [
+                  0.5725727290112833,
+                  0.7767942083241577
+                ],
+                "pr_auc": 0.2122161744226923,
+                "pr_ci": [
+                  0.12739466720602058,
+                  0.3602239666289575
+                ],
+                "bootstrap_valid": 5000
+              },
+              "curvature": {
+                "roc_auc": 0.6512820512820512,
+                "roc_ci": [
+                  0.5392154934357694,
+                  0.7544576766217822
+                ],
+                "pr_auc": 0.19013692117017691,
+                "pr_ci": [
+                  0.11924535462741873,
+                  0.3220135056354363
+                ],
+                "bootstrap_valid": 5000
+              },
+              "token_entropy": {
+                "roc_auc": 0.4813765182186235,
+                "roc_ci": [
+                  0.36484281046354977,
+                  0.5984134741825192
+                ],
+                "pr_auc": 0.1101298124492888,
+                "pr_ci": [
+                  0.07260454764401728,
+                  0.17806600549491194
+                ],
+                "bootstrap_valid": 5000
+              },
+              "attention_entropy": {
+                "roc_auc": 0.6699055330634279,
+                "roc_ci": [
+                  0.5645010835507337,
+                  0.7686352945367497
+                ],
+                "pr_auc": 0.193165672453882,
+                "pr_ci": [
+                  0.12190935360990006,
+                  0.31834350641214243
+                ],
+                "bootstrap_valid": 5000
+              }
+            }
+          },
+          "stall": {
+            "n": 277,
+            "positive": 19,
+            "features": {
+              "cosine": {
+                "roc_auc": 0.7611179110567116,
+                "roc_ci": [
+                  0.6411900199348608,
+                  0.8651604278074866
+                ],
+                "pr_auc": 0.2098537542060974,
+                "pr_ci": [
+                  0.10772166956178636,
+                  0.3992128543046545
+                ],
+                "bootstrap_valid": 5000
+              },
+              "curvature": {
+                "roc_auc": 0.7882496940024479,
+                "roc_ci": [
+                  0.687935698787137,
+                  0.873664736164736
+                ],
+                "pr_auc": 0.19065908546280108,
+                "pr_ci": [
+                  0.10816879179023994,
+                  0.3552274953057319
+                ],
+                "bootstrap_valid": 5000
+              },
+              "token_entropy": {
+                "roc_auc": 0.37658098735210116,
+                "roc_ci": [
+                  0.23348156753316257,
+                  0.5250596462361168
+                ],
+                "pr_auc": 0.05844549607319604,
+                "pr_ci": [
+                  0.03574616450980592,
+                  0.10445766007441591
+                ],
+                "bootstrap_valid": 5000
+              },
+              "attention_entropy": {
+                "roc_auc": 0.7794777641778865,
+                "roc_ci": [
+                  0.6742979517115125,
+                  0.8769238430891817
+                ],
+                "pr_auc": 0.19662121513492806,
+                "pr_ci": [
+                  0.10920490081923181,
+                  0.3553414047194868
+                ],
+                "bootstrap_valid": 5000
+              }
+            }
+          },
+          "degradation": {
+            "n": 277,
+            "positive": 11,
+            "features": {
+              "cosine": {
+                "roc_auc": 0.5088858509911142,
+                "roc_ci": [
+                  0.3564044398221908,
+                  0.6679017506804027
+                ],
+                "pr_auc": 0.04361350491227617,
+                "pr_ci": [
+                  0.02205044941009394,
+                  0.10056786499939259
+                ],
+                "bootstrap_valid": 5000
+              },
+              "curvature": {
+                "roc_auc": 0.40020505809979495,
+                "roc_ci": [
+                  0.2334221918432445,
+                  0.5746559592641681
+                ],
+                "pr_auc": 0.036440262370711046,
+                "pr_ci": [
+                  0.01838079020277063,
+                  0.08876257980278157
+                ],
+                "bootstrap_valid": 5000
+              },
+              "token_entropy": {
+                "roc_auc": 0.6596035543403964,
+                "roc_ci": [
+                  0.5207967400246812,
+                  0.7947677142501759
+                ],
+                "pr_auc": 0.0667036415338441,
+                "pr_ci": [
+                  0.03346808802256667,
+                  0.1538677136556102
+                ],
+                "bootstrap_valid": 5000
+              },
+              "attention_entropy": {
+                "roc_auc": 0.4620642515379358,
+                "roc_ci": [
+                  0.31031612840332395,
+                  0.6214759535655058
+                ],
+                "pr_auc": 0.038067430794892845,
+                "pr_ci": [
+                  0.020240182077367143,
+                  0.07261327220610993
+                ],
+                "bootstrap_valid": 5000
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "escape": {
+    "n_pairs": 39,
+    "independent_questions": 10,
+    "arms": {
+      "full_raw": {
+        "natural_end": 0,
+        "policy_end": 0,
+        "cooling_induced_end": 0,
+        "reentered_stall": 39
+      },
+      "full_pc1": {
+        "natural_end": 2,
+        "policy_end": 2,
+        "cooling_induced_end": 0,
+        "reentered_stall": 31
+      },
+      "mask_raw": {
+        "natural_end": 12,
+        "policy_end": 12,
+        "cooling_induced_end": 0,
+        "reentered_stall": 26
+      },
+      "mask_pc1": {
+        "natural_end": 13,
+        "policy_end": 13,
+        "cooling_induced_end": 0,
+        "reentered_stall": 9
+      },
+      "full_pc1_cool3": {
+        "natural_end": 2,
+        "policy_end": 2,
+        "cooling_induced_end": 0,
+        "reentered_stall": 30
+      },
+      "mask_pc1_cool3": {
+        "natural_end": 16,
+        "policy_end": 24,
+        "cooling_induced_end": 8,
+        "reentered_stall": 4
+      },
+      "crop_pc1_same_rope": {
+        "natural_end": 15,
+        "policy_end": 15,
+        "cooling_induced_end": 0,
+        "reentered_stall": 8
+      },
+      "crop_pc1_reset_rope": {
+        "natural_end": 14,
+        "policy_end": 14,
+        "cooling_induced_end": 0,
+        "reentered_stall": 13
+      }
+    },
+    "contrasts": {
+      "mask_pc1 vs full_raw": {
+        "net_question_weighted": 0.35,
+        "ci": [
+          0.13333333333333333,
+          0.5999999999999999
+        ],
+        "pair_gains": 13,
+        "pair_losses": 0,
+        "question_gains": 5,
+        "question_losses": 0,
+        "sign_p": 0.0625
+      },
+      "mask_pc1 vs full_pc1": {
+        "net_question_weighted": 0.31666666666666665,
+        "ci": [
+          0.11666666666666665,
+          0.5499999999999999
+        ],
+        "pair_gains": 11,
+        "pair_losses": 0,
+        "question_gains": 5,
+        "question_losses": 0,
+        "sign_p": 0.0625
+      },
+      "mask_pc1 vs mask_raw": {
+        "net_question_weighted": 0.01666666666666667,
+        "ci": [
+          -0.19999999999999998,
+          0.23333333333333334
+        ],
+        "pair_gains": 6,
+        "pair_losses": 5,
+        "question_gains": 3,
+        "question_losses": 4,
+        "sign_p": 1.0
+      },
+      "mask_raw vs full_raw": {
+        "net_question_weighted": 0.3333333333333333,
+        "ci": [
+          0.16666666666666666,
+          0.5
+        ],
+        "pair_gains": 12,
+        "pair_losses": 0,
+        "question_gains": 7,
+        "question_losses": 0,
+        "sign_p": 0.015625
+      },
+      "full_pc1 vs full_raw": {
+        "net_question_weighted": 0.03333333333333333,
+        "ci": [
+          0.0,
+          0.1
+        ],
+        "pair_gains": 2,
+        "pair_losses": 0,
+        "question_gains": 1,
+        "question_losses": 0,
+        "sign_p": 1.0
+      },
+      "mask_pc1_cool3 vs full_pc1_cool3": {
+        "net_question_weighted": 0.39999999999999997,
+        "ci": [
+          0.18333333333333332,
+          0.6333333333333333
+        ],
+        "pair_gains": 14,
+        "pair_losses": 0,
+        "question_gains": 7,
+        "question_losses": 0,
+        "sign_p": 0.015625
+      },
+      "mask_pc1_cool3 vs mask_pc1": {
+        "net_question_weighted": 0.08333333333333333,
+        "ci": [
+          -0.03333333333333334,
+          0.19999999999999998
+        ],
+        "pair_gains": 4,
+        "pair_losses": 1,
+        "question_gains": 4,
+        "question_losses": 1,
+        "sign_p": 0.375
+      },
+      "crop_pc1_same_rope vs mask_pc1": {
+        "net_question_weighted": 0.06666666666666667,
+        "ci": [
+          -0.06666666666666667,
+          0.19999999999999998
+        ],
+        "pair_gains": 3,
+        "pair_losses": 1,
+        "question_gains": 3,
+        "question_losses": 1,
+        "sign_p": 0.625
+      },
+      "crop_pc1_reset_rope vs crop_pc1_same_rope": {
+        "net_question_weighted": -0.03333333333333333,
+        "ci": [
+          -0.3,
+          0.2
+        ],
+        "pair_gains": 4,
+        "pair_losses": 5,
+        "question_gains": 2,
+        "question_losses": 2,
+        "sign_p": 1.0
+      }
+    }
+  },
+  "bootstrap_replicates": 5000,
+  "pending": {}
+}
