@@ -1,0 +1,36 @@
+{
+  "latent_sft_repository": {
+    "url": "https://github.com/DJC-GO-SOLO/Latent-SFT",
+    "commit": "13ef4e46e88f980d2bbd45c203163318512f8fd3"
+  },
+  "latent_grpo_repository": {
+    "url": "https://github.com/DJC-GO-SOLO/Latent-GRPO",
+    "commit": "e70deb8ee1a9dc8908ee473f7cafb1e01fd0de93"
+  },
+  "led_repository": {
+    "url": "https://github.com/AlbertTan404/LED",
+    "commit": "afe8352116dc3f531d1bab6dbd5909bdd47956be"
+  },
+  "soft_thinking_repository": {
+    "url": "https://github.com/eric-ai-lab/Soft-Thinking",
+    "commit": "b97407c60d5e971da4a4fe76f405d6e236d0ddfa"
+  },
+  "latent_sft_checkpoint": {
+    "repo_id": "DJCheng/LLaMA3.2-1B-Instruct-Latent-SFT-Top10",
+    "revision": "58e69c152c3b404bd62057f848be20ed57e01fb0"
+  },
+  "latent_grpo_checkpoint": {
+    "repo_id": "DJCheng/LLaMA3.2-1B-Instruct-Latent-GRPO-Top10",
+    "revision": "0db191bfd8240199db894de4de800788c845cb18"
+  },
+  "datasets": {
+    "repo_id": "DJCheng/Latent-Reasoning-Data",
+    "revision": "43a07b926711a65efa0a546e555166e99aeff545",
+    "sha256": {
+      "GSM8k-Aug-test.jsonl": "193b9fc71ba5b055534f57a5fbd7889334259bd226d9dfd03be214bcfcec6fb6",
+      "GSM8k-Hard-test.jsonl": "bb83304fe2ed2bc5d3ceda577e41d9940ebdb0c7dd5a4a9492a1776be09a5b1a",
+      "Multiarith-test.jsonl": "e9b4abc9a3336e5d0b974afeffb20ff38f6a9e6bba15c1e407d0ee41308e4485",
+      "Svamp-test.jsonl": "cbbca7988316fbe2dc6b48a2a87e6d99fa5f8327668b65a4e3a87c819bf569dc"
+    }
+  }
+}

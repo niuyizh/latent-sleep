@@ -1,0 +1,61 @@
+project:
+  seed: 20261205
+  device: cuda:0
+  dtype: bfloat16
+
+models:
+  latent_sft:
+    local_dir: models/latent-sft-top10
+  latent_grpo:
+    local_dir: models/latent-grpo-top10
+
+generation:
+  max_latent_steps: 128
+  max_explicit_tokens: 128
+  top_k: 10
+  temperature: 0.6
+  top_p: 0.95
+  gumbel_temperature: 1.0
+  noise_scale: 1.0
+  use_one_sided_gumbel: false
+
+stall:
+  entropy_threshold: 0.2
+  hidden_cosine_threshold: 0.995
+  consecutive_steps: 3
+  soft_thinking_entropy_temperature: 0.6
+  paper_default_consecutive_steps: 256
+  periodicity_max_lag: 16
+
+e1:
+  trials_per_state: 5
+  relative_force_offsets: [-4, 0, 4, 16]
+  discrete_smoke_traces: 1
+  max_discrete_reasoning_tokens: 128
+
+e2:
+  gsm8k_hard_new_questions: 40
+  heldout_questions: 10
+  controls_per_dataset: 4
+  samples_per_question: 16
+  protocols: [official, unified_topk]
+  official_add_gumbel_noise: false
+  unified_topk_add_gumbel_noise: true
+  bootstrap_question_resamples: 2000
+
+e3:
+  final_top_k_overlap: 10
+  representative_normal_correct: 4
+  representative_ordinary_error: 4
+  max_stalled_questions: 8
+  normalized_positions: [0.25, 0.5, 0.75, 1.0]
+
+e4:
+  trials_per_method: 5
+  latent_temperatures: [1.5, 2.0]
+  embedding_perturbation_scales: [0.02, 0.05, 0.1]
+  rollback_steps: [2, 4]
+
+sft_interpolation:
+  trials_per_alpha: 20
+  alphas: [0.0, 0.25, 0.5, 0.75, 1.0]

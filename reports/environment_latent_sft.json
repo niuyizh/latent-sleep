@@ -1,0 +1,19 @@
+{
+  "python": "3.11.13 (main, Jun  5 2025, 13:12:00) [GCC 11.2.0]",
+  "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.35",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.51.1",
+  "cuda_runtime": "12.4",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "gpu_total_memory": 50864390144,
+  "command": [
+    "scripts/run_experiments.py",
+    "--config",
+    "configs/v0.yaml",
+    "--stage",
+    "e3",
+    "--model",
+    "latent_sft"
+  ]
+}

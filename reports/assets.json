@@ -1,0 +1,29 @@
+{
+  "created_at": "2026-12-05T10:57:25+08:00",
+  "models": {
+    "latent_sft": {
+      "repo_id": "DJCheng/LLaMA3.2-1B-Instruct-Latent-SFT-Top10",
+      "revision": "58e69c152c3b404bd62057f848be20ed57e01fb0",
+      "local_dir": "models/latent-sft-top10",
+      "model_safetensors_bytes": 2471645608,
+      "model_safetensors_sha256": "1c1e55b9caa5e0bdb4a24ab7b06f000ff240eeaccdb75ae4dc938f03a384392f"
+    },
+    "latent_grpo": {
+      "repo_id": "DJCheng/LLaMA3.2-1B-Instruct-Latent-GRPO-Top10",
+      "revision": "0db191bfd8240199db894de4de800788c845cb18",
+      "local_dir": "models/latent-grpo-top10",
+      "model_safetensors_bytes": 2996982344,
+      "model_safetensors_sha256": "ab6dcd385f01eb2a2aab4d449a5e922ebbd672c4c3189c01480de80a74379833"
+    }
+  },
+  "data": {
+    "repo_id": "DJCheng/Latent-Reasoning-Data",
+    "revision": "43a07b926711a65efa0a546e555166e99aeff545",
+    "files": {
+      "GSM8k-Aug-test.jsonl": "193b9fc71ba5b055534f57a5fbd7889334259bd226d9dfd03be214bcfcec6fb6",
+      "GSM8k-Hard-test.jsonl": "bb83304fe2ed2bc5d3ceda577e41d9940ebdb0c7dd5a4a9492a1776be09a5b1a",
+      "Svamp-test.jsonl": "cbbca7988316fbe2dc6b48a2a87e6d99fa5f8327668b65a4e3a87c819bf569dc",
+      "Multiarith-test.jsonl": "e9b4abc9a3336e5d0b974afeffb20ff38f6a9e6bba15c1e407d0ee41308e4485"
+    }
+  }
+}

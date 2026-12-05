@@ -1,0 +1,17 @@
+accelerate
+datasets
+huggingface-hub
+matplotlib
+numpy
+pandas
+psutil
+pyarrow
+pyyaml
+safetensors
+scikit-learn
+scipy
+seaborn
+tabulate
+transformers
+tqdm
+

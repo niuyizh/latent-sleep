@@ -1,0 +1,148 @@
+scheduler:
+  poll_seconds: 15
+  free_checks_required: 2
+  memory_used_threshold_mb: 1000
+  utilization_threshold_percent: 10
+  allowed_gpu_ids: [0, 1, 2, 3, 4, 5, 6, 7]
+  state_path: results/v1/scheduler/state.json
+  lock_path: results/v1/scheduler/dispatcher.lock
+
+e3_dependencies: &e3_dependencies
+  - results/v1/scheduler/done/e3_sft_official_shard0.json
+  - results/v1/scheduler/done/e3_sft_official_shard1.json
+  - results/v1/scheduler/done/e3_sft_unified_shard0.json
+  - results/v1/scheduler/done/e3_sft_unified_shard1.json
+  - results/v1/scheduler/done/e3_grpo_official_shard0.json
+  - results/v1/scheduler/done/e3_grpo_official_shard1.json
+  - results/v1/scheduler/done/e3_grpo_unified_shard0.json
+  - results/v1/scheduler/done/e3_grpo_unified_shard1.json
+
+jobs:
+  - id: e3_sft_official_shard0
+    enabled: true
+    priority: 100
+    depends_on: [results/v1/expanded/E2_COMPLETE]
+    done_path: results/v1/scheduler/done/e3_sft_official_shard0.json
+    log_path: logs/v1_jobs/e3_sft_official_shard0.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e3, --model, latent_sft, --protocol, official, --shard-index, "0", --num-shards, "2"]
+  - id: e3_sft_official_shard1
+    enabled: true
+    priority: 100
+    depends_on: [results/v1/expanded/E2_COMPLETE]
+    done_path: results/v1/scheduler/done/e3_sft_official_shard1.json
+    log_path: logs/v1_jobs/e3_sft_official_shard1.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e3, --model, latent_sft, --protocol, official, --shard-index, "1", --num-shards, "2"]
+  - id: e3_sft_unified_shard0
+    enabled: true
+    priority: 100
+    depends_on: [results/v1/expanded/E2_COMPLETE]
+    done_path: results/v1/scheduler/done/e3_sft_unified_shard0.json
+    log_path: logs/v1_jobs/e3_sft_unified_shard0.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e3, --model, latent_sft, --protocol, unified_topk, --shard-index, "0", --num-shards, "2"]
+  - id: e3_sft_unified_shard1
+    enabled: true
+    priority: 100
+    depends_on: [results/v1/expanded/E2_COMPLETE]
+    done_path: results/v1/scheduler/done/e3_sft_unified_shard1.json
+    log_path: logs/v1_jobs/e3_sft_unified_shard1.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e3, --model, latent_sft, --protocol, unified_topk, --shard-index, "1", --num-shards, "2"]
+  - id: e3_grpo_official_shard0
+    enabled: true
+    priority: 100
+    depends_on: [results/v1/expanded/E2_COMPLETE]
+    done_path: results/v1/scheduler/done/e3_grpo_official_shard0.json
+    log_path: logs/v1_jobs/e3_grpo_official_shard0.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e3, --model, latent_grpo, --protocol, official, --shard-index, "0", --num-shards, "2"]
+  - id: e3_grpo_official_shard1
+    enabled: true
+    priority: 100
+    depends_on: [results/v1/expanded/E2_COMPLETE]
+    done_path: results/v1/scheduler/done/e3_grpo_official_shard1.json
+    log_path: logs/v1_jobs/e3_grpo_official_shard1.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e3, --model, latent_grpo, --protocol, official, --shard-index, "1", --num-shards, "2"]
+  - id: e3_grpo_unified_shard0
+    enabled: true
+    priority: 100
+    depends_on: [results/v1/expanded/E2_COMPLETE]
+    done_path: results/v1/scheduler/done/e3_grpo_unified_shard0.json
+    log_path: logs/v1_jobs/e3_grpo_unified_shard0.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e3, --model, latent_grpo, --protocol, unified_topk, --shard-index, "0", --num-shards, "2"]
+  - id: e3_grpo_unified_shard1
+    enabled: true
+    priority: 100
+    depends_on: [results/v1/expanded/E2_COMPLETE]
+    done_path: results/v1/scheduler/done/e3_grpo_unified_shard1.json
+    log_path: logs/v1_jobs/e3_grpo_unified_shard1.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e3, --model, latent_grpo, --protocol, unified_topk, --shard-index, "1", --num-shards, "2"]
+  - id: e4_grpo_official_shard0
+    enabled: true
+    priority: 80
+    depends_on: *e3_dependencies
+    done_path: results/v1/scheduler/done/e4_grpo_official_shard0.json
+    log_path: logs/v1_jobs/e4_grpo_official_shard0.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e4, --model, latent_grpo, --protocol, official, --shard-index, "0", --num-shards, "4"]
+  - id: e4_grpo_official_shard1
+    enabled: true
+    priority: 80
+    depends_on: *e3_dependencies
+    done_path: results/v1/scheduler/done/e4_grpo_official_shard1.json
+    log_path: logs/v1_jobs/e4_grpo_official_shard1.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e4, --model, latent_grpo, --protocol, official, --shard-index, "1", --num-shards, "4"]
+  - id: e4_grpo_official_shard2
+    enabled: true
+    priority: 80
+    depends_on: *e3_dependencies
+    done_path: results/v1/scheduler/done/e4_grpo_official_shard2.json
+    log_path: logs/v1_jobs/e4_grpo_official_shard2.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e4, --model, latent_grpo, --protocol, official, --shard-index, "2", --num-shards, "4"]
+  - id: e4_grpo_official_shard3
+    enabled: true
+    priority: 80
+    depends_on: *e3_dependencies
+    done_path: results/v1/scheduler/done/e4_grpo_official_shard3.json
+    log_path: logs/v1_jobs/e4_grpo_official_shard3.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e4, --model, latent_grpo, --protocol, official, --shard-index, "3", --num-shards, "4"]
+  - id: e4_grpo_unified_shard0
+    enabled: true
+    priority: 80
+    depends_on: *e3_dependencies
+    done_path: results/v1/scheduler/done/e4_grpo_unified_shard0.json
+    log_path: logs/v1_jobs/e4_grpo_unified_shard0.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e4, --model, latent_grpo, --protocol, unified_topk, --shard-index, "0", --num-shards, "4"]
+  - id: e4_grpo_unified_shard1
+    enabled: true
+    priority: 80
+    depends_on: *e3_dependencies
+    done_path: results/v1/scheduler/done/e4_grpo_unified_shard1.json
+    log_path: logs/v1_jobs/e4_grpo_unified_shard1.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e4, --model, latent_grpo, --protocol, unified_topk, --shard-index, "1", --num-shards, "4"]
+  - id: e4_grpo_unified_shard2
+    enabled: true
+    priority: 80
+    depends_on: *e3_dependencies
+    done_path: results/v1/scheduler/done/e4_grpo_unified_shard2.json
+    log_path: logs/v1_jobs/e4_grpo_unified_shard2.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e4, --model, latent_grpo, --protocol, unified_topk, --shard-index, "2", --num-shards, "4"]
+  - id: e4_grpo_unified_shard3
+    enabled: true
+    priority: 80
+    depends_on: *e3_dependencies
+    done_path: results/v1/scheduler/done/e4_grpo_unified_shard3.json
+    log_path: logs/v1_jobs/e4_grpo_unified_shard3.log
+    max_retries: 1
+    command: [./.conda/bin/python, scripts/run_v1.py, --config, configs/v1.yaml, --stage, e4, --model, latent_grpo, --protocol, unified_topk, --shard-index, "3", --num-shards, "4"]

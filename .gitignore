@@ -1,0 +1,25 @@
+# Local environments and caches
+.conda/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+.migration/
+
+# Downloaded datasets, checkpoints, and large tensor artifacts
+data/
+models/
+results/**/*.pt
+results/**/*.safetensors
+artifacts/
+
+# Runtime logs
+logs/
+results/v1/scheduler/state.json*
+results/v1/scheduler/dispatcher.lock
+
+# Third-party repositories are pinned in reports/source_revisions.json
+third_party/
+

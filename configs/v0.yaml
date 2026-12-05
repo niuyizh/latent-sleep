@@ -1,0 +1,53 @@
+project:
+  seed: 20261204
+  device: cuda:0
+  dtype: bfloat16
+  sample_size: 50
+  smoke_size: 5
+
+models:
+  latent_sft:
+    repo_id: DJCheng/LLaMA3.2-1B-Instruct-Latent-SFT-Top10
+    revision: 58e69c152c3b404bd62057f848be20ed57e01fb0
+    local_dir: models/latent-sft-top10
+  latent_grpo:
+    repo_id: DJCheng/LLaMA3.2-1B-Instruct-Latent-GRPO-Top10
+    revision: 0db191bfd8240199db894de4de800788c845cb18
+    local_dir: models/latent-grpo-top10
+
+data:
+  repo_id: DJCheng/Latent-Reasoning-Data
+  revision: 43a07b926711a65efa0a546e555166e99aeff545
+  files:
+    gsm8k_aug: GSM8k-Aug-test.jsonl
+    gsm8k_hard: GSM8k-Hard-test.jsonl
+    svamp: Svamp-test.jsonl
+    multiarith: Multiarith-test.jsonl
+
+generation:
+  max_latent_steps: 128
+  max_explicit_tokens: 128
+  top_k: 10
+  temperature: 0.6
+  top_p: 0.95
+  gumbel_temperature: 1.0
+  noise_scale: 1.0
+  use_one_sided_gumbel: false
+
+e1:
+  paths_per_problem: 8
+  intermediate_layer_examples_per_model: 2
+
+e2:
+  alphas: [0.0, 0.25, 0.5, 0.75, 1.0]
+  continuations_per_alpha: 3
+  max_pairs_per_model: 10
+  divergence_cosine_threshold: 0.9999
+
+e3:
+  positions: [0.0, 0.25, 0.5, 0.75]
+  continuations_per_method: 3
+  max_failures_per_model: 8
+  max_correct_controls_per_model: 4
+  perturbation_scale: 0.05
+
